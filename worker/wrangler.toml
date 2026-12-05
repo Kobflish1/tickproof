@@ -1,0 +1,28 @@
+name = "tickproof-edge"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+minify = true
+
+# Native zoneless Workers Cache (verified in wrangler 4.171.0 config-schema.json, BR-04)
+[cache]
+enabled = true
+
+[vars]
+SOLANA_MAINNET_RPC_URL = "https://api.mainnet-beta.solana.com"
+SOLANA_MAINNET_RPC_FALLBACK_URL = "https://solana-mainnet.gateway.tatum.io"
+SOLANA_DEVNET_RPC_URL = "https://solana-devnet.gateway.tatum.io"
+ALLOWED_ORIGIN = "*"
+TICKPROOF_APP_URL = "https://kobflish1.github.io/tickproof/"
+
+# Cross-isolate / cross-PoP shared KV cache (BR-04).
+# `caches.default` is a silent no-op on unzoned `*.workers.dev` subdomains,
+# so attach a live KV namespace for genuine shared HIT_KV persistence:
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "beb78b1f327e430687735ad00c527c39"
+#
+# Secrets (never commit real values; use `npx wrangler secret put <NAME>`):
+# - COINGECKO_PRO_API_KEY
+# - COINGECKO_DEMO_API_KEY
+# - JUPITER_API_KEY
+# - SOLANA_MAINNET_RPC_FALLBACK_URL

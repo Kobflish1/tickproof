@@ -1,0 +1,23 @@
+{
+  "name": "tickproof-edge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TickProof Cloudflare Workers anti-429 edge proxy, Solana RPC binary decoders, Jupiter Swap API v1 guard, and Solana Actions v2.2.1 Blinks",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "gen:snapshot": "node scripts/gen_snapshot_data.mjs",
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --outfile=dist/index.js --main-fields=module,main --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run --outdir .dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.5",
+    "wrangler": "^4.0.0"
+  }
+}

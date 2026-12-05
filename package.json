@@ -1,0 +1,35 @@
+{
+  "name": "tickproof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TickProof — Exact Solana CLMM/DLMM & Token-2022 RWA xStocks Quant Terminal powered by CoinGecko API",
+  "license": "MIT",
+  "homepage": "https://kobflish1.github.io/tickproof/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kobflish1/tickproof.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix packages/quant install && npm --prefix packages/quant run build && npm --prefix worker install && npm --prefix web install",
+    "test:quant": "npm --prefix packages/quant run test",
+    "test:oracle": "python3 -B oracle/test_parity.py",
+    "test:worker": "npm --prefix worker run test",
+    "test:web": "npm --prefix web run test",
+    "test:all": "npm run test:quant && npm run test:oracle && npm run test:worker && npm run test:web",
+    "typecheck:all": "npm --prefix packages/quant run typecheck && npm --prefix worker run typecheck && npm --prefix web run typecheck",
+    "build:quant": "npm --prefix packages/quant run build",
+    "build:worker": "npm --prefix worker run build",
+    "build:web": "npm --prefix web run build",
+    "build:web:prod": "VITE_API_BASE_URL=https://tickproof-edge.pulsepm-actions.workers.dev npm --prefix web run build",
+    "build:all": "npm run build:quant && npm run build:worker && npm run build:web",
+    "proxy:local": "node local-proxy/server.mjs",
+    "dev:web": "VITE_API_BASE_URL=http://127.0.0.1:8787 npm --prefix web run dev",
+    "smoke:edge": "bash qa/live_edge_smoke.sh https://tickproof-edge.pulsepm-actions.workers.dev",
+    "qa:visual": "node qa/playwright_visual_qa.mjs",
+    "qa:visual:live": "node qa/playwright_visual_qa.mjs --url https://kobflish1.github.io/tickproof/ --smoke-only",
+    "qa:security": "bash qa/security_scan.sh ."
+  }
+}

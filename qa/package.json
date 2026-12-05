@@ -1,0 +1,17 @@
+{
+  "name": "@tickproof/qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TickProof dual-viewport Playwright visual QA, live edge smoke tests, and security scanner",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "visual": "node playwright_visual_qa.mjs",
+    "visual:live": "node playwright_visual_qa.mjs --url https://kobflish1.github.io/tickproof/ --smoke-only",
+    "smoke": "bash live_edge_smoke.sh https://tickproof-edge.pulsepm-actions.workers.dev",
+    "security": "bash security_scan.sh .."
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

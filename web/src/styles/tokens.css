@@ -1,0 +1,49 @@
+/* TickProof Cleanroom Design Tokens (BR-01)
+ * Verified WCAG AA >= 4.5:1 text contrast on all elevated surfaces
+ * Minimum typography scale: 12px (0.75rem) enforced across UI and charts
+ */
+:root {
+  /* Surface Hierarchy */
+  --tp-bg-canvas: #0b0f17;
+  --tp-bg-topbar: #0d1320;
+  --tp-bg-card: #111827;
+  --tp-bg-card-alt: #141c2b;
+  --tp-bg-inset: #0e1523;
+  --tp-bg-pill: #182235;
+  --tp-bg-hover: #1d293e;
+
+  /* Borders */
+  --tp-border: #1e293b;
+  --tp-border-strong: #2b3b54;
+  --tp-border-accent: rgba(56, 189, 248, 0.35);
+
+  /* Typography — All verified >= 4.5:1 on #111827 / #182235 */
+  --tp-text-primary: #f1f5f9;
+  --tp-text-secondary: #cbd5e1;
+  --tp-text-muted: #94a3b8;
+
+  /* Brand & Semantic Accents */
+  --tp-cyan: #38bdf8;
+  --tp-cobalt: #2563eb;
+  --tp-cobalt-btn: #1d4ed8;
+  --tp-gold: #f59e0b;
+  --tp-gold-text: #fbbf24;
+  --tp-coral: #f43f5e;
+  --tp-coral-text: #fda4af;
+  --tp-teal: #14b8a6;
+  --tp-teal-text: #2dd4bf;
+
+  /* Tinted Semantic Backgrounds */
+  --tp-cyan-bg: rgba(56, 189, 248, 0.12);
+  --tp-gold-bg: rgba(245, 158, 11, 0.14);
+  --tp-coral-bg: rgba(244, 63, 94, 0.14);
+  --tp-teal-bg: rgba(20, 184, 166, 0.14);
+
+  /* Typography Families */
+  --tp-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tp-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Elevation */
+  --tp-shadow-card: 0 1px 2px rgba(2, 6, 23, 0.45), 0 8px 24px -16px rgba(2, 6, 23, 0.7);
+  --tp-shadow-drawer: -12px 0 40px rgba(2, 6, 23, 0.75);
+}

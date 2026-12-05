@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+packages/*/node_modules/
+worker/node_modules/
+web/node_modules/
+qa/node_modules/
+
+# Build outputs
+dist/
+packages/*/dist/
+worker/dist/
+worker/.dry-run/
+web/dist/
+.wrangler/
+
+# Secrets & local environment files (never commit!)
+.dev.vars
+.env
+.env.*
+!.env.example
+!env.example
+
+# QA reports, logs, media & OS artifacts
+qa/qa_report.json
+*.log
+.DS_Store
+*.mp4
+*.webm
+__pycache__/
+*.pyc
+.pytest_cache/
+.vitest/
+coverage/
+
+# Keep docs screenshots tracked
+!docs/screenshots/
+!docs/screenshots/*.png

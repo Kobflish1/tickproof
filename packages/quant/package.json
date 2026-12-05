@@ -1,0 +1,30 @@
+{
+  "name": "@tickproof/quant",
+  "version": "1.0.0",
+  "description": "Exact Decimal(prec=50) Solana CLMM/DLMM LP fee-vs-LVR, Token-2022 ScaledUiAmount basis, perp delta-hedge, and anti-spoofing hygiene math engine for TickProof.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "decimal.js": "^10.4.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
