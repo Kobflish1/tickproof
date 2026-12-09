@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" fill="none" aria-hidden="true">
+  <!-- TickProof ATELIER CALIPER original 2-jaw balanced vernier caliper emblem -->
+  <path d="M3 7H33V11H29V23L25 19V11H11V19L7 23V11H3V7Z" fill="#101419"/>
+  <path d="M13 4H23V7H13V4Z" fill="#101419"/>
+  <!-- Decorative-only center index tick (#C4351B per BR-SYNTH-02) -->
+  <rect x="17" y="13" width="2" height="10" rx="0.5" fill="#C4351B"/>
+  <line x1="12" y1="25.5" x2="24" y2="25.5" stroke="#101419" stroke-width="1.5"/>
+</svg>

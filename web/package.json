@@ -1,14 +1,15 @@
 {
   "name": "@tickproof/web",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "TickProof Institutional Solana CLMM/DLMM & xStocks Quant Terminal UI",
   "type": "module",
+  "license": "MIT",
+  "description": "TickProof v2 — ATELIER CALIPER Solana liquidity assay, Token-2022 xStock multiplier verifier, and Solana Actions v2.2.1 workbench.",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5173",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
@@ -19,13 +20,11 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.0.9",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.0.9",
     "typescript": "^5.7.2",
-    "vite": "^6.2.0",
-    "vitest": "^2.1.8"
+    "vite": "^6.4.6",
+    "vitest": "^2.1.9"
   }
 }

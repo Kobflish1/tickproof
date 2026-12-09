@@ -1,0 +1,96 @@
+/* ==========================================================================
+   TickProof v2 — Mechanical Detent Motion Keyframes (BR-SYNTH-03)
+   Canonical cubic-bezier(0.12, 0.88, 0.20, 1.00) + reduced-motion cutoff
+   ========================================================================== */
+
+@keyframes tp-plate-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tp-beam-settle {
+  0% {
+    transform: rotate(-4.5deg);
+  }
+  60% {
+    transform: rotate(0.7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tp-cursor-tick {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tp-shutter-fade {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tp-bar-draw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.tp-anim-plate {
+  animation: tp-plate-rise var(--tp-dur-mid) var(--tp-ease) both;
+}
+
+.tp-anim-shutter {
+  animation: tp-shutter-fade var(--tp-dur-fast) var(--tp-ease) both;
+}
+
+.tp-anim-beam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tp-beam-settle var(--tp-dur-slow) var(--tp-ease) both;
+}
+
+.tp-anim-tick {
+  animation: tp-cursor-tick var(--tp-dur-fast) var(--tp-ease) both;
+}
+
+.tp-anim-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: tp-bar-draw var(--tp-dur-slow) var(--tp-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

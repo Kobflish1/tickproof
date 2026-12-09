@@ -1,0 +1,766 @@
+/* ==========================================================================
+   TickProof v2 — Machined Hardware Keys, Wells, Tables, Sliders & Selects
+   Zero stock <select> / <input type="range">, zero pulsing dots, zero middots
+   ========================================================================== */
+
+/* --- Hardware Buttons --- */
+.tp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--tp-r-key);
+  border: 1px solid var(--tp-rule-strong);
+  background-color: var(--tp-surface);
+  color: var(--tp-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background-color var(--tp-dur-fast) var(--tp-ease),
+    border-color var(--tp-dur-fast) var(--tp-ease),
+    transform var(--tp-dur-fast) var(--tp-ease);
+}
+
+.tp-btn:hover {
+  background-color: var(--tp-well);
+  color: var(--tp-ink);
+}
+
+.tp-btn:active {
+  transform: translateY(1px);
+}
+
+.tp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tp-btn-primary {
+  background-color: var(--tp-cobalt);
+  border-color: var(--tp-cobalt);
+  color: var(--tp-ink-inv);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.tp-btn-primary:hover {
+  background-color: var(--tp-cobalt-hover);
+  border-color: var(--tp-cobalt-hover);
+  color: var(--tp-ink-inv);
+}
+
+.tp-btn-dark {
+  background-color: var(--tp-anchor);
+  border-color: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.tp-btn-dark:hover {
+  background-color: var(--tp-anchor-hover);
+  color: var(--tp-ink-inv);
+}
+
+.tp-btn-danger {
+  background-color: var(--tp-vermilion);
+  border-color: var(--tp-vermilion);
+  color: var(--tp-ink-inv);
+}
+
+.tp-btn-sm {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+/* --- Segmented Hardware Switch --- */
+.tp-seg {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--tp-well);
+  border: 1px solid var(--tp-rule);
+  border-radius: var(--tp-r-key);
+  padding: 2px;
+  gap: 2px;
+}
+
+.tp-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tp-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--tp-dur-fast) var(--tp-ease),
+    color var(--tp-dur-fast) var(--tp-ease);
+}
+
+.tp-seg-btn:hover {
+  color: var(--tp-ink);
+  background-color: rgba(16, 20, 25, 0.06);
+}
+
+.tp-seg-btn.is-active {
+  background-color: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+}
+
+.tp-seg-lg .tp-seg-btn {
+  height: 31px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+/* --- Status Stamps (plain machined engraved tags, zero pulsing dots) --- */
+.tp-stamp {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid var(--tp-rule);
+  background-color: var(--tp-well);
+  color: var(--tp-ink);
+}
+
+.tp-stamp-verified {
+  background-color: var(--tp-pine-tint);
+  border-color: var(--tp-pine-muted);
+  color: var(--tp-pine-muted);
+}
+
+.tp-stamp-rwa {
+  background-color: var(--tp-bronze-tint);
+  border-color: var(--tp-bronze-muted);
+  color: var(--tp-bronze-muted);
+}
+
+.tp-stamp-quarantined {
+  background-color: var(--tp-vermilion-tint);
+  border-color: var(--tp-vermilion);
+  color: var(--tp-vermilion);
+}
+
+.tp-stamp-cobalt {
+  background-color: var(--tp-cobalt-tint);
+  border-color: var(--tp-cobalt);
+  color: var(--tp-cobalt);
+}
+
+/* --- Recessed Chart Well --- */
+.tp-plot-well {
+  background-color: var(--tp-well);
+  border: 1px solid var(--tp-rule-soft);
+  border-radius: var(--tp-r-well);
+  padding: 12px 14px;
+  position: relative;
+}
+
+.tp-surface-plate {
+  background-color: var(--tp-surface);
+  border: 1px solid var(--tp-rule);
+  border-radius: var(--tp-r-plane);
+  padding: 14px 18px;
+}
+
+.tp-ruled-section {
+  border-top: 1px solid var(--tp-rule);
+  padding-top: 14px;
+}
+
+/* --- Inline Legend Chips (zero default ring legends) --- */
+.tp-legend-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--tp-ink-muted);
+}
+
+.tp-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tp-ink);
+}
+
+.tp-legend-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.tp-legend-swatch-block {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tp-legend-swatch-vtick {
+  width: 2.5px;
+  height: 13px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* --- Ruled Assay Tables (horizontal scroll-safe with right/bottom fade) --- */
+.tp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--tp-rule);
+  border-radius: var(--tp-r-well);
+  background-color: var(--tp-surface);
+}
+
+.tp-table-scroll-y {
+  max-height: 460px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.tp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.tp-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--tp-well);
+  color: var(--tp-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tp-rule);
+  white-space: nowrap;
+}
+
+.tp-table th.is-right,
+.tp-table td.is-right {
+  text-align: right;
+}
+
+.tp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tp-rule-soft);
+  vertical-align: middle;
+  color: var(--tp-ink);
+}
+
+.tp-table-compact th {
+  font-size: 11px;
+  padding: 8px 8px;
+  letter-spacing: 0.03em;
+}
+
+.tp-table-compact td {
+  padding: 8px 8px;
+}
+
+.tp-compare-metrics th {
+  padding: 7px 10px;
+}
+
+.tp-compare-metrics td {
+  padding: 6.5px 10px;
+}
+
+.tp-sheet-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .tp-sheet-status {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.tp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tp-table tbody tr.is-clickable {
+  cursor: pointer;
+  transition: background-color var(--tp-dur-fast) var(--tp-ease);
+}
+
+.tp-table tbody tr.is-clickable:hover {
+  background-color: var(--tp-well);
+}
+
+.tp-table tbody tr.is-quarantined {
+  background-color: rgba(134, 28, 11, 0.055);
+}
+
+.tp-table tbody tr.is-quarantined:hover {
+  background-color: rgba(134, 28, 11, 0.11);
+}
+
+.tp-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tp-sort-btn:hover {
+  color: var(--tp-ink);
+}
+
+/* --- Custom VernierSlider (replaces <input type="range">) --- */
+.tp-vernier {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-vernier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tp-vernier-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tp-ink);
+}
+
+.tp-vernier-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--tp-cobalt);
+}
+
+.tp-vernier-track-wrap {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.tp-vernier-track-wrap:focus-visible .tp-vernier-thumb {
+  outline: 2px solid var(--tp-cobalt);
+  outline-offset: 2px;
+}
+
+.tp-vernier-slot {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--tp-canvas-deep);
+  border: 1px solid var(--tp-rule);
+  overflow: hidden;
+}
+
+.tp-vernier-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: var(--tp-cobalt);
+}
+
+.tp-vernier-fill.is-danger {
+  background-color: var(--tp-vermilion);
+}
+
+.tp-vernier-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.tp-vernier-tick {
+  width: 1px;
+  height: 4px;
+  background-color: var(--tp-rule-strong);
+}
+
+.tp-vernier-tick.is-major {
+  height: 6px;
+  background-color: var(--tp-ink-muted);
+}
+
+.tp-vernier-thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 22px;
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+  background-color: var(--tp-anchor);
+  border: 1px solid var(--tp-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 80ms var(--tp-ease);
+}
+
+.tp-vernier-thumb::after {
+  content: "";
+  width: 2px;
+  height: 12px;
+  background-color: var(--tp-ink-inv);
+  border-radius: 1px;
+}
+
+.tp-vernier-track-wrap.is-dragging .tp-vernier-thumb {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.tp-vernier-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--tp-ink-muted);
+}
+
+/* --- Custom OpticalSelect (replaces <select>) --- */
+.tp-optselect {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.tp-optselect-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tp-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tp-optselect-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--tp-r-key);
+  border: 1px solid var(--tp-rule-strong);
+  background-color: var(--tp-surface);
+  color: var(--tp-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: background-color var(--tp-dur-fast) var(--tp-ease),
+    border-color var(--tp-dur-fast) var(--tp-ease);
+}
+
+.tp-optselect-trigger:hover {
+  background-color: var(--tp-well);
+}
+
+.tp-optselect-trigger[aria-expanded="true"] {
+  border-color: var(--tp-cobalt);
+}
+
+.tp-optselect-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 280px;
+  overflow-y: auto;
+  background-color: var(--tp-surface);
+  border: 1px solid var(--tp-anchor);
+  border-radius: var(--tp-r-well);
+  padding: 4px;
+  list-style: none;
+  margin: 0;
+}
+
+.tp-optselect-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  color: var(--tp-ink);
+  cursor: pointer;
+}
+
+.tp-optselect-option:hover,
+.tp-optselect-option.is-highlighted {
+  background-color: var(--tp-well);
+}
+
+.tp-optselect-option.is-selected {
+  background-color: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+  font-weight: 600;
+}
+
+.tp-optselect-sub {
+  font-size: 12px;
+  color: var(--tp-ink-muted);
+}
+
+.tp-optselect-option.is-selected .tp-optselect-sub {
+  color: var(--tp-ink-inv-muted);
+}
+
+/* --- Counterweight Readout Typography --- */
+.tp-kpi-value {
+  font-family: var(--tp-font-body);
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tp-ink-muted);
+}
+
+.tp-kpi-sub {
+  font-size: 12px;
+  color: var(--tp-ink-muted);
+}
+
+.tp-text-cobalt {
+  color: var(--tp-cobalt);
+}
+
+.tp-text-vermilion {
+  color: var(--tp-vermilion);
+}
+
+.tp-text-pine {
+  color: var(--tp-pine-muted);
+}
+
+.tp-text-muted {
+  color: var(--tp-ink-muted);
+}
+
+/* --- Key/Value Definition Rows --- */
+.tp-kv-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tp-kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--tp-rule-soft);
+  font-size: 13px;
+}
+
+.tp-kv-row:last-child {
+  border-bottom: none;
+}
+
+.tp-kv-key {
+  color: var(--tp-ink-muted);
+}
+
+.tp-kv-val {
+  color: var(--tp-ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --- Modal Drawer (Solana Actions Blink Inspector) --- */
+.tp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(16, 20, 25, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.tp-drawer {
+  width: min(560px, 100vw);
+  height: 100vh;
+  background-color: var(--tp-surface);
+  border-left: 1px solid var(--tp-anchor);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tp-drawer-head {
+  padding: 18px 22px;
+  background-color: var(--tp-canvas);
+  border-bottom: 1px solid var(--tp-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tp-drawer-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* --- Code / Digest Block --- */
+.tp-code-well {
+  background-color: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+  border-radius: var(--tp-r-well);
+  padding: 12px 14px;
+  font-family: var(--tp-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  word-break: break-all;
+}
+
+.tp-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--tp-r-key);
+  border: 1px solid var(--tp-rule-strong);
+  background-color: var(--tp-surface);
+  color: var(--tp-ink);
+  font-size: 13.5px;
+}
+
+.tp-input:focus {
+  outline: 2px solid var(--tp-cobalt);
+  outline-offset: 1px;
+}
+
+/* --- Drag-and-Drop Snapshot Verifier Zone (solid machined border, zero dashes) --- */
+.tp-dropzone {
+  border: 2px solid var(--tp-rule-strong);
+  border-radius: var(--tp-r-well);
+  background-color: var(--tp-surface);
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--tp-dur-fast) var(--tp-ease),
+    border-color var(--tp-dur-fast) var(--tp-ease);
+}
+
+.tp-dropzone:hover,
+.tp-dropzone.is-over {
+  background-color: var(--tp-cobalt-tint);
+  border-color: var(--tp-cobalt);
+}
+
+/* --- Chart Tooltip --- */
+.tp-chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 12;
+  background-color: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+  border-radius: var(--tp-r-well);
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 168px;
+  white-space: nowrap;
+}
+
+.tp-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.tp-chart-svg text {
+  font-family: var(--tp-font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-chart-svg text.tp-svg-mono {
+  font-family: var(--tp-font-mono);
+}
+
+.tp-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background: var(--tp-anchor);
+  color: var(--tp-ink-inv);
+  z-index: 100;
+}
+
+.tp-skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
