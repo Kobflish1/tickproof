@@ -4,7 +4,7 @@
 
 Verify real Solana liquidity, xStock multipliers, and net LP fees before you trade.
 
-[Live Application](https://kobflish1.github.io/tickproof/) · [Watch Launch Film (1080p60)](docs/media/tickproof_v2_launch_captioned_1080p60.mp4) · [Submission Packet](docs/SUBMISSION_PACKET.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
+[Live Application](https://kobflish1.github.io/tickproof/) · [Watch Launch Film (1080p60)](https://youtu.be/LNV-n7SXCmE) · [Submission Packet](docs/SUBMISSION_PACKET.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
 
 ![TickProof machined aluminum counterweight balance instrument for Solana pool verification](docs/media/tickproof_v2_poster_1280x720.webp)
 
@@ -49,8 +49,8 @@ Mobile layouts (`390x844`): [Mobile Assay](docs/screenshots/07_mobile_hero_390x8
 
 ## Launch Film & Media Suite
 
-- **Captioned Master (`1080p60`, H.264 High@4.2 BT.709, 48 kHz AAC 256k)**: [tickproof_v2_launch_captioned_1080p60.mp4](docs/media/tickproof_v2_launch_captioned_1080p60.mp4) (`75.00 s`, smooth light editorial scrim captions)
-- **Clean Master (`1080p60`, no burned subtitles)**: [tickproof_v2_launch_clean_1080p60.mp4](docs/media/tickproof_v2_launch_clean_1080p60.mp4)
+- **Captioned Master (`1080p60`, H.264 High@4.2 BT.709, 48 kHz AAC 256k)**: [Watch on YouTube (1080p60 Captioned)](https://youtu.be/LNV-n7SXCmE) (`75.00 s`, smooth light editorial scrim captions)
+- **Clean Master (`1080p60`, no burned subtitles)**: `docs/media/tickproof_v2_launch_clean_1080p60.mp4` *(local certified master; excluded from repository history to keep clones lightweight)*
 - **WebVTT Captions**: [tickproof_v2_launch.vtt](docs/media/tickproof_v2_launch.vtt)
 - **Key Art**: [Poster (1280x720 WebP)](docs/media/tickproof_v2_poster_1280x720.webp) · [Open Graph Card (1200x630 WebP)](docs/media/tickproof_v2_og_1200x630.webp) · [Video Thumbnail (1280x720 JPEG, 92 KB)](docs/media/tickproof_v2_youtube_thumb_1280x720.jpg)
 
